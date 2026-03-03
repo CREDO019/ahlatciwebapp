@@ -1,0 +1,230 @@
+﻿@model ahlatciapp.Models.MainModel
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Abone Kayıt - Ahlatcı Gaz</title>
+    <!-- Bootstrap 5 CSS (CDNs for clean approach) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/ahlatci-custom.css">
+</head>
+<body>
+    <div class="registration-container">
+        
+        <!-- Header / Logo Alanı -->
+        <div class="brand-header">
+            <img src="~/img/enerya_logo-ahlatci-012.jpg" alt="Enerya Logo">
+            <img src="~/img/Ahlatci Gaz.png" alt="Ahlatcı Gaz Logo">
+            <h2 class="mt-4 text-dark fw-bold" style="color:var(--primary-color)!important;">Yeni Abone Kaydı</h2>
+            <p class="text-muted">Lütfen abonelik işlemlerini tamamlamak için aşağıdaki bilgileri eksiksiz doldurunuz.</p>
+        </div>
+
+        <form asp-action="Kayit" enctype="multipart/form-data" class="needs-validation">
+            
+            <!-- 1. Kişisel Bilgiler Kartı -->
+            <div class="form-card">
+                <h3 class="form-card-title">Kişisel Bilgiler</h3>
+                
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.Ad" class="form-label">Ad</label>
+                        <input asp-for="Abone.Ad" class="form-control" placeholder="Örn: AHMET" oninput="this.value = this.value.toUpperCase()" />
+                        <span asp-validation-for="Abone.Ad" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.SoyAd" class="form-label">Soyad</label>
+                        <input asp-for="Abone.SoyAd" class="form-control" placeholder="Örn: YILMAZ" oninput="this.value = this.value.toUpperCase()" />
+                        <span asp-validation-for="Abone.SoyAd" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.TcNo" class="form-label">TC Kimlik No</label>
+                        <input asp-for="Abone.TcNo" class="form-control" placeholder="11 Haneli TC Kimlik Numaranız" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                        <span asp-validation-for="Abone.TcNo" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.Tel" class="form-label">Telefon Numarası</label>
+                        <input asp-for="Abone.Tel" class="form-control" placeholder="Örn: 05xxxxxxxxx" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                        <span asp-validation-for="Abone.Tel" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.AnneKizlik" class="form-label">Anne Kızlık Soyadı</label>
+                        <input asp-for="Abone.AnneKizlik" class="form-control" placeholder="Güvenlik için gereklidir" oninput="this.value = this.value.toUpperCase()" />
+                        <span asp-validation-for="Abone.AnneKizlik" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.Meslek" class="form-label">Meslek</label>
+                        <input asp-for="Abone.Meslek" class="form-control" placeholder="Örn: ÖĞRETMEN" oninput="this.value = this.value.toUpperCase()" />
+                        <span asp-validation-for="Abone.Meslek" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.Sehir" class="form-label">Doğum Yeri</label>
+                        <select asp-for="Abone.Sehir" class="form-select">
+                            <option value="empty">Lütfen Seçiniz</option>
+                            @foreach (var city in Model.cities)
+                            {
+                                <option value="@city.name">@city.name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.DoyTarihi" class="form-label">Doğum Tarihi</label>
+                        <input asp-for="Abone.DoyTarihi" type="date" class="form-control" />
+                        <span asp-validation-for="Abone.DoyTarihi" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Abone.Cinsiyet" class="form-label">Cinsiyet</label>
+                        <select asp-for="Abone.Cinsiyet" class="form-select">
+                            <option value="Erkek">ERKEK</option>
+                            <option value="Kadın">KADIN</option>
+                        </select>
+                        <span asp-validation-for="Abone.Cinsiyet" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Abone.SağlıkDurum" class="form-label">Sağlık Durumu</label>
+                        <select asp-for="Abone.SağlıkDurum" class="form-select">
+                            <option value="Normal">Normal</option>
+                            <option value="Engelli">Engelli</option>
+                        </select>
+                        <span asp-validation-for="Abone.SağlıkDurum" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Abone.Uyruk" class="form-label">Uyruk</label>
+                        <select asp-for="Abone.Uyruk" class="form-select">
+                            <option value="empty">Seçiniz</option>
+                            @foreach (var ulke in Model.Ulkeler)
+                            {
+                                <option value="@ulke">@ulke</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Abone.Uyruk" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label for="formFile" class="form-label">Kimlik Fotoğrafı (Zorunlu)</label>
+                        <input asp-for="Abone.KmlFoto" class="form-control" type="file" id="formFile" accept="image/*">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Abone.KullaniciSifre" class="form-label">Müşteri Giriş Şifresi <span class="text-danger">*</span></label>
+                        <input asp-for="Abone.KullaniciSifre" type="text" class="form-control" placeholder="Geçici bir şifre belirleyin" required />
+                        <small class="text-muted">Müşteri panele TC No ve bu şifre ile giriş yapacaktır.</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Adres Bilgileri Kartı -->
+            <div class="form-card">
+                <h3 class="form-card-title">Adres Bilgileri</h3>
+                
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Adres.İl" class="form-label">İl</label>
+                        <select asp-for="Adres.İl" class="form-select" id="il">
+                            <option value="empty">İl Seçiniz</option>
+                            @foreach (var city in Model.cities)
+                            {
+                                <option value="@city.name">@city.name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Adres.İlce" class="form-label">İlçe</label>
+                        <select asp-for="Adres.İlce" class="form-select" id="ilce">
+                            <option value="empty">Önce İl Seçiniz</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Adres.Mahalle" class="form-label">Mahalle</label>
+                        <input asp-for="Adres.Mahalle" class="form-control" placeholder="Örn: CUMHURİYET" oninput="this.value = this.value.toUpperCase()" />
+                        <span asp-validation-for="Adres.Mahalle" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Adres.CaddeSok" class="form-label">Cadde / Sokak</label>
+                        <input asp-for="Adres.CaddeSok" class="form-control" placeholder="Örn: ATATÜRK CAD." oninput="this.value = this.value.toUpperCase()" />
+                        <span asp-validation-for="Adres.CaddeSok" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Adres.Bina" class="form-label">Bina No</label>
+                        <input asp-for="Adres.Bina" id="binaInput" class="form-control" type="number" placeholder="Örn: 12" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                        <span asp-validation-for="Adres.Bina" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Adres.Daire" class="form-label">Daire No</label>
+                        <input asp-for="Adres.Daire" id="daireInput" class="form-control" type="number" placeholder="Örn: 4" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                        <span asp-validation-for="Adres.Daire" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button Area -->
+            <div class="text-center mt-4 mb-5">
+                <button type="submit" class="btn-submit">
+                    Kaydı Tamamla
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Maksimum karakter kısıtlaması (Daire ve Bina No)
+        document.getElementById("daireInput").addEventListener("input", function () {
+            let input = this.value;
+            if (input.length > 3) input = input.slice(0, 3);
+            this.value = input;
+        });
+
+        document.getElementById("binaInput").addEventListener("input", function () {
+            let input = this.value;
+            if (input.length > 3) input = input.slice(0, 3);
+            this.value = input;
+        });
+
+        // İl seçildiğinde İlçe Dropdown'unu Doldurma (Backend JS Model injection)
+        $("#il").on("change", function () {
+            var selectedCityName = $(this).val();
+            var districtDropdown = $("#ilce");
+            
+            // Layoutsuz doğrudan serialize edilen model verisi (Raw JSON kullanımı)
+            var modelData = @Html.Raw(Json.Serialize(Model));
+            
+            districtDropdown.empty();
+            districtDropdown.append($('<option>', { value: 'empty', text: 'İlçe Seçiniz' }));
+
+            if(selectedCityName !== 'empty') {
+                var defaultCity = modelData.cities.find(item => item.name === selectedCityName);
+                if(defaultCity && defaultCity.counties) {
+                    for (var item of defaultCity.counties) {
+                        districtDropdown.append($('<option>', { value: item, text: item }));
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

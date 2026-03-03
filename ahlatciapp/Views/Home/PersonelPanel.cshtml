@@ -1,0 +1,118 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personel Yönetimi - Ahlatcı Gaz</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/ahlatci-custom.css">
+</head>
+<body class="bg-light">
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm" style="background-color: var(--primary-color);">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold" href="#">Ahlatcı Kurumsal Personel Portalı</a>
+        <div class="d-flex align-items-center">
+            <span class="text-white me-4"><i class="fa-solid fa-user-tie me-2"></i> @User.Identity.Name</span>
+            <span class="badge bg-warning text-dark me-3">Personel Yetkisi</span>
+            <a href="/CikisYap" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i> Çıkış</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid mt-4 px-4">
+        <div class="row mb-4">
+            <div class="col-12 text-center text-md-start">
+                <h3 class="fw-bold text-dark">Hoş Geldiniz, Çalışan Paneline Erişim Sağladınız.</h3>
+                <p class="text-secondary">Abone/müşteri işlemlerinizi ve fatura girişlerini buradan güvenle gerçekleştirebilirsiniz.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Abone Kaydı Kartı -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 py-2" style="border-left: 5px solid var(--secondary-color) !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs fw-bold text-uppercase mb-1" style="color: var(--secondary-color);">
+                                    Yeni Abone İşlemleri</div>
+                                <div class="h5 mb-0 fw-bold text-gray-800">Müşteri Kaydı Aç</div>
+                                <p class="mt-2 text-muted small">Sisteme yeni bir abone/müşteri ekleyin veya kimlik bilgilerini yükleyin.</p>
+                                <a href="/KayitForm" class="btn btn-sm text-white px-3 fw-bold mt-2" style="background-color: var(--secondary-color);">Kayıt Formatına Git <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-user-plus fa-3x text-muted opacity-25"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fatura Girişi Kartı -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 py-2" style="border-left: 5px solid var(--primary-color) !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs fw-bold text-uppercase mb-1" style="color: var(--primary-color);">
+                                    Tüketim & Fatura</div>
+                                <div class="h5 mb-0 fw-bold text-gray-800">Fatura Girişi Yap</div>
+                                <p class="mt-2 text-muted small">Mevcut bir aboneyi TC ile bulup m³ tüketim ve fatura bedelini sisteme işleyin.</p>
+                                <a href="/FaturaGiris" class="btn btn-sm btn-primary px-3 fw-bold mt-2">Fatura Ekle <i class="fa-solid fa-file-invoice-dollar ms-2"></i></a>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-solid fa-file-lines fa-3x text-muted opacity-25"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Borç Sorgulama (Personel İçi) -->
+            <div class="col-xl-3 col-md-6 mb-4">
+                <div class="card border-0 shadow-sm h-100 py-2" style="border-left: 5px solid #198754 !important;">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs fw-bold text-uppercase mb-1 text-success">
+                                    Müşteri Servisi</div>
+                                <div class="h5 mb-0 fw-bold text-gray-800">Faturaları Görüntüle</div>
+                                <p class="mt-2 text-muted small">Sisteme kayıtlı müşterilerin borç veya fatura sorgulamalarını kontrol edin.</p>
+                                <a href="/borcsorgulama" class="btn btn-sm btn-success px-3 fw-bold mt-2">Sorgu Ekranı <i class="fa-solid fa-magnifying-glass ms-2"></i></a>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fa-regular fa-credit-card fa-3x text-muted opacity-25"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row mt-5">
+             <div class="col-12">
+                 <div class="card shadow-sm border-0">
+                     <div class="card-header bg-white py-3">
+                         <h6 class="m-0 fw-bold" style="color: var(--primary-color);"><i class="fa-solid fa-circle-info"></i> Sistem Bilgisi ve Loglar</h6>
+                     </div>
+                     <div class="card-body text-center p-5 text-muted">
+                         <img src="~/img/Ahlatci Gaz.png" alt="Ahlatcı Gaz" style="max-height: 48px;" class="mb-3 opacity-50">
+                         <p>Personel panelindesiniz. Yönetici (Admin) panele girmeye veya ayarları değiştirmeye yetkiniz bulunmamaktadır. İşlemleriniz kayıt altındadır.</p>
+                     </div>
+                 </div>
+             </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

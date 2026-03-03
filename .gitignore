@@ -53,3 +53,37 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+# .NET Core / Visual Studio
+[Bb]in/
+[Oo]bj/
+[Tt]est[Rr]esults/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# IDE / Editor folders
+.vs/
+.idea/
+.vscode/
+
+# Local Environment Settings
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+bld/
+[Bb]inaries/
+
+# macOS
+.DS_Store

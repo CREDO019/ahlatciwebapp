@@ -1,0 +1,115 @@
+@model ahlatciapp.Models.Fatura
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fatura Girişi - Ahlatcı Gaz</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS (Önceki Kayıt Formu Stili ile Aynı Kurumsal Kimlik) -->
+    <link rel="stylesheet" href="~/css/ahlatci-custom.css">
+    
+    <style>
+        .search-section {
+            background-color: #f8f9fa;
+            border-bottom: 2px solid var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        .user-info-card {
+            display: none;
+            background-color: #e6f7ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-container pt-5">
+        
+        <!-- Header / Logo Alanı -->
+        <div class="brand-header">
+            <img src="~/img/enerya_logo-ahlatci-012.jpg" alt="Enerya Logo">
+            <img src="~/img/Ahlatci Gaz.png" alt="Ahlatcı Gaz Logo">
+            <h2 class="mt-4 text-dark fw-bold" style="color:var(--primary-color)!important;">Müşteri Fatura Girişi</h2>
+            <p class="text-muted">Lütfen fatura kesilecek müşterinin TC Kimlik Numarasını girerek kullanım detaylarını ekleyiniz.</p>
+        </div>
+
+        <div class="form-card">
+            
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="FaturaKaydet" asp-controller="Home" method="post" class="needs-validation">
+                
+                <h3 class="form-card-title">Fatura Detayları</h3>
+                
+                <!-- Abone TC No ile arama/eşleştirme bölümü -->
+                <div class="row form-row">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label text-primary fw-bold">Müşteri TC Kimlik No <span class="text-danger">*</span></label>
+                        <input type="text" name="tcNo" id="tcNoInput" class="form-control form-control-lg" placeholder="Fatura kesilecek müşterinin 11 haneli TC No'su" maxlength="11" required oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                        <small class="text-muted">Sistem faturayı otomatik olarak bu TC numarasına sahip aboneye bağlayacaktır.</small>
+                    </div>
+                </div>
+
+                <div class="row form-row mt-4">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="M3" class="form-label">Tüketim Miktarı (m³)</label>
+                        <div class="input-group">
+                            <input asp-for="M3" type="number" class="form-control" placeholder="Örn: 150" required />
+                            <span class="input-group-text">m³</span>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Fiyat" class="form-label">Fatura Tutarı (₺)</label>
+                        <div class="input-group">
+                            <input asp-for="Fiyat" type="number" step="0.01" class="form-control" placeholder="Örn: 450.50" required />
+                            <span class="input-group-text">₺</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="FaturaKesimTarih" class="form-label">Fatura Kesim Tarihi</label>
+                        <input asp-for="FaturaKesimTarih" type="date" class="form-control" required value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+
+                <!-- Submit Button Area -->
+                <div class="text-center mt-5 mb-2">
+                    <button type="submit" class="btn-submit">
+                        Faturayı Sisteme Kaydet
+                    </button>
+                    <a href="/KayitForm" class="btn btn-link text-muted mt-3" style="text-decoration: none;">Abone Kayıt Ekranına Dön</a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

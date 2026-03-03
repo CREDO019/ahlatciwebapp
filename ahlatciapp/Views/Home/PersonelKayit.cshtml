@@ -1,0 +1,93 @@
+@model ahlatciapp.Models.Personel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistem Personeli Oluştur - Ahlatcı Gaz</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/ahlatci-custom.css">
+</head>
+<body class="bg-light">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold text-warning" href="#"><i class="fa-solid fa-user-shield me-2"></i>Personel Kayıt Merkezi (Admin)</a>
+        <div class="d-flex align-items-center">
+            <a href="/AdminPanel" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-arrow-left me-1"></i> Admin Paneline Dön</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-bottom-0 pt-4 pb-0 text-center">
+                        <img src="~/img/enerya_logo-ahlatci-012.jpg" alt="Enerya" style="max-height: 40px;" class="mb-3">
+                        <h4 class="text-dark fw-bold mb-1">Yeni Çalışan Profili Oluştur</h4>
+                        <p class="text-muted small">Sisteme müşteri açabilecek ve fatura kesebilecek yeni bir iş arkadaşı ekliyorsunuz.</p>
+                    </div>
+                    <div class="card-body p-5 pt-3">
+                        
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert alert-danger"><i class="fa-solid fa-circle-exclamation me-2"></i>@TempData["ErrorMessage"]</div>
+                        }
+
+                        <form asp-action="PersonelEkle" asp-controller="Home" method="post">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted">Kullanıcı Adı (Sisteme Giriş Adı)</label>
+                                    <input asp-for="PrAdı" type="text" class="form-control" required placeholder="Örn: ahmet123">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted">Soyadı</label>
+                                    <input asp-for="PrSoyAdı" type="text" class="form-control" required placeholder="Örn: YILMAZ">
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted">TC Kimlik No</label>
+                                    <input asp-for="PrTcNo" type="text" class="form-control" maxlength="11" required placeholder="11 Haneli TC">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label text-muted">Telefon Numarası</label>
+                                    <input asp-for="PrTel" type="text" class="form-control" maxlength="11" required placeholder="05xxxxxxxxx">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    <label class="form-label text-muted">İkametgah Adresi</label>
+                                    <textarea asp-for="PrAdress" class="form-control" rows="2" required placeholder="Personelin ikamet adresi"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-12 mb-4">
+                                    <label class="form-label text-dark fw-bold">Sisteme Giriş Şifresi <span class="text-danger">*</span></label>
+                                    <input asp-for="PrSifre" type="text" class="form-control form-control-lg bg-light" required placeholder="Personelin panele gireceği ilk şifre">
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark shadow-sm">
+                                    <i class="fa-solid fa-user-check me-2"></i> Personeli Sisteme Kaydet
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
